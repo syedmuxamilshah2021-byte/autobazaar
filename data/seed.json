@@ -1,0 +1,270 @@
+{
+  "cars": [
+    {
+      "id": "AB-1001",
+      "make": "Toyota",
+      "model": "Corolla Altis 1.6",
+      "year": 2021,
+      "price": 5850000,
+      "mileage": 38000,
+      "city": "Karachi",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "White",
+      "engine": "1.6",
+      "emoji": "\ud83d\ude99",
+      "description": "Bumper to bumper original, first owner, all services from Toyota dealership.",
+      "seller": {
+        "name": "Imran Siddiqui",
+        "phone": "0300-1112233"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1002",
+      "make": "Honda",
+      "model": "Civic Oriel 1.8",
+      "year": 2020,
+      "price": 6400000,
+      "mileage": 52000,
+      "city": "Lahore",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "Black",
+      "engine": "1.8",
+      "emoji": "\ud83d\ude97",
+      "description": "Sunroof, push start, alloy rims. Minor touch-ups, engine perfect.",
+      "seller": {
+        "name": "Ahmed Ali",
+        "phone": "0321-4455667"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1003",
+      "make": "Suzuki",
+      "model": "Alto VXL AGS",
+      "year": 2023,
+      "price": 2950000,
+      "mileage": 12000,
+      "city": "Islamabad",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "Silver",
+      "engine": "",
+      "emoji": "\ud83d\ude98",
+      "description": "Like new, token tax paid till 2026, company warranty remaining.",
+      "seller": {
+        "name": "Rabia Noor",
+        "phone": "0333-9988776"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1004",
+      "make": "Suzuki",
+      "model": "Cultus VXL",
+      "year": 2022,
+      "price": 3700000,
+      "mileage": 26000,
+      "city": "Karachi",
+      "fuel": "Petrol",
+      "transmission": "Manual",
+      "color": "Red",
+      "engine": "",
+      "emoji": "\ud83d\ude98",
+      "description": "Family used, genuine condition, new tyres.",
+      "seller": {
+        "name": "Kashif Mehmood",
+        "phone": "0345-2233445"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-05T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1005",
+      "make": "Kia",
+      "model": "Sportage AWD",
+      "year": 2022,
+      "price": 8200000,
+      "mileage": 31000,
+      "city": "Lahore",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "Grey",
+      "engine": "",
+      "emoji": "\ud83d\ude99",
+      "description": "Top of the line AWD, panoramic roof, complete service history.",
+      "seller": {
+        "name": "Farhan Butt",
+        "phone": "0301-7788990"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1006",
+      "make": "Hyundai",
+      "model": "Tucson FWD A/T GLS",
+      "year": 2023,
+      "price": 8750000,
+      "mileage": 18000,
+      "city": "Karachi",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "White",
+      "engine": "",
+      "emoji": "\ud83d\ude99",
+      "description": "Showroom condition, ceramic coating, 1 year insurance.",
+      "seller": {
+        "name": "Sara Qureshi",
+        "phone": "0322-6655443"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-07T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1007",
+      "make": "Toyota",
+      "model": "Yaris ATIV X 1.5",
+      "year": 2022,
+      "price": 4950000,
+      "mileage": 29000,
+      "city": "Faisalabad",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "Blue",
+      "engine": "1.5",
+      "emoji": "\ud83d\ude99",
+      "description": "CVT, 7 airbags, fuel average 15 km/l in city.",
+      "seller": {
+        "name": "Usman Tariq",
+        "phone": "0300-5566778"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-08T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1008",
+      "make": "Honda",
+      "model": "City Aspire 1.5",
+      "year": 2021,
+      "price": 4400000,
+      "mileage": 47000,
+      "city": "Rawalpindi",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "White",
+      "engine": "1.5",
+      "emoji": "\ud83d\ude97",
+      "description": "Second owner, lady driven, all original documents.",
+      "seller": {
+        "name": "Zainab Hussain",
+        "phone": "0315-1239876"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-09T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1009",
+      "make": "Suzuki",
+      "model": "Wagon R VXL",
+      "year": 2020,
+      "price": 2550000,
+      "mileage": 61000,
+      "city": "Multan",
+      "fuel": "Petrol",
+      "transmission": "Manual",
+      "color": "Grey",
+      "engine": "",
+      "emoji": "\ud83d\ude98",
+      "description": "Economical family car, AC chilled, no work required.",
+      "seller": {
+        "name": "Bilal Akram",
+        "phone": "0302-8765432"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1010",
+      "make": "Toyota",
+      "model": "Fortuner Legender",
+      "year": 2022,
+      "price": 15900000,
+      "mileage": 24000,
+      "city": "Islamabad",
+      "fuel": "Diesel",
+      "transmission": "Automatic",
+      "color": "Black",
+      "engine": "",
+      "emoji": "\ud83d\ude99",
+      "description": "Legender edition, 4x4, dealer maintained, immaculate.",
+      "seller": {
+        "name": "Hamid Khan",
+        "phone": "0333-1122334"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1011",
+      "make": "Changan",
+      "model": "Alsvin Lumiere",
+      "year": 2023,
+      "price": 4150000,
+      "mileage": 9000,
+      "city": "Karachi",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "Red",
+      "engine": "",
+      "emoji": "\ud83d\ude97",
+      "description": "Sunroof, cruise control, under warranty.",
+      "seller": {
+        "name": "Nida Jamil",
+        "phone": "0321-9081726"
+      },
+      "featured": false,
+      "status": "active",
+      "createdAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "AB-1012",
+      "make": "MG",
+      "model": "HS Essence",
+      "year": 2022,
+      "price": 7300000,
+      "mileage": 35000,
+      "city": "Lahore",
+      "fuel": "Petrol",
+      "transmission": "Automatic",
+      "color": "White",
+      "engine": "",
+      "emoji": "\ud83d\ude99",
+      "description": "360 camera, panoramic roof, full option.",
+      "seller": {
+        "name": "Omer Farooq",
+        "phone": "0300-3344556"
+      },
+      "featured": true,
+      "status": "active",
+      "createdAt": "2026-12-13T10:00:00.000Z"
+    }
+  ],
+  "inquiries": [],
+  "messages": []
+}
