@@ -3,11 +3,11 @@ const { db, save, id } = require('./lib/db');
 const { clean, missing, isPhone, adminOnly, mountContact } = require('./lib/util');
 
 const app = createApp();
-const MAKES = ['Toyota', 'Honda', 'Suzuki', 'Kia', 'Hyundai', 'Changan', 'MG', 'Nissan', 'Daihatsu', 'Mercedes', 'BMW', 'Audi', 'Other'];
+const MAKES = ['Toyota', 'Honda', 'Suzuki', 'Kia', 'Hyundai', 'Changan', 'MG', 'Nissan', 'Daihatsu', 'Mercedes', 'BMW', 'Audi', 'Volkswagen', 'Fiat', 'Opel', 'Jeep', 'Other'];
 const CITIES = ['Karachi', 'Lahore', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Quetta', 'Hyderabad', 'Sialkot'];
 const FUELS = ['Petrol', 'Diesel', 'Hybrid', 'Electric', 'CNG'];
 const TRANS = ['Automatic', 'Manual'];
-const EMOJI = { Toyota: '🚙', Kia: '🚙', Hyundai: '🚙', MG: '🚙' };
+const DEFAULT_IMAGE = '1574023240744-64c47c8c0676'; // used until the seller's photos are reviewed
 
 const active = () => db().cars.filter((c) => c.status === 'active');
 
@@ -76,7 +76,7 @@ app.post('/api/cars', (req, res) => {
     city: b.city, fuel: b.fuel, transmission: b.transmission,
     color: clean(b.color, 30) || 'Not specified',
     engine: clean(b.engine, 20),
-    emoji: EMOJI[b.make] || '🚗',
+    image: DEFAULT_IMAGE,
     description: clean(b.description, 1000),
     seller: { name: clean(b.sellerName, 60), phone: clean(b.sellerPhone, 20) },
     featured: false,
