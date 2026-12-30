@@ -1,6 +1,6 @@
 /* AutoBazaar - page logic */
 (function () {
-  const { api, store, toast, esc, money, param, handleForm, fmtDate, adminPanel, statCards } = window.App;
+  const { api, store, toast, esc, money, param, handleForm, fmtDate, adminPanel, statCards, img, icon } = window.App;
   const COMPARE_KEY = 'ab_compare';
 
   // Rs 58.5 lakh / Rs 1.59 crore
@@ -15,16 +15,19 @@
   function carCard(c) {
     return `
       <a class="card card-hover car-card" href="/car?id=${encodeURIComponent(c.id)}">
-        <div class="card-media">${c.emoji}${c.featured ? '<span class="badge featured-tag">★ Featured</span>' : ''}</div>
+        <div class="card-media">
+          <img src="${img(c.image, 700)}" alt="${esc(c.year + ' ' + title(c))}" loading="lazy">
+          ${c.featured ? `<span class="tag badge badge-accent">${icon('star')} Featured</span>` : ''}
+          <span class="tag-right badge badge-dark">${c.year}</span>
+        </div>
         <h3>${esc(title(c))}</h3>
         <div class="price">${pkr(c.price)}</div>
-        <div class="tags">
-          <span class="badge badge-gray">${c.year}</span>
-          <span class="badge badge-gray">${km(c.mileage)}</span>
-          <span class="badge badge-gray">${esc(c.fuel)}</span>
-          <span class="badge badge-gray">${esc(c.transmission)}</span>
+        <div class="car-specs">
+          <span>${icon('gauge')} ${km(c.mileage)}</span>
+          <span>${icon('fuel')} ${esc(c.fuel)}</span>
+          <span>${icon('cog')} ${esc(c.transmission)}</span>
         </div>
-        <p class="muted" style="margin:0;font-size:.9rem">📍 ${esc(c.city)}</p>
+        <div class="car-foot"><span>${icon('pin')} ${esc(c.city)}</span><span class="link-arrow">View details ${icon('arrow')}</span></div>
       </a>`;
   }
 
@@ -41,9 +44,10 @@
   async function initHome() {
     try {
       const meta = await fillSelects({ '#hMake': 'makes', '#hCity': 'cities' });
-      document.getElementById('statsRow').innerHTML = statCards([
-        ['Cars for sale', meta.stats.listed], ['Cars sold', meta.stats.sold], ['Cities covered', meta.stats.cities],
-      ]);
+      document.getElementById('statsRow').innerHTML = [
+        ['car', meta.stats.listed, 'Cars for sale'], ['badge', meta.stats.sold, 'Cars sold'],
+        ['pin', meta.stats.cities, 'Cities covered'], ['users', '100%', 'Free to post'],
+      ].map(([ic, v, l]) => `<div class="card feature"><div class="icon-box">${icon(ic)}</div><div><h3>${esc(v)}</h3><p>${esc(l)}</p></div></div>`).join('');
       document.getElementById('makeChips').innerHTML = meta.makes.filter((m) => m !== 'Other')
         .map((m) => `<a class="chip" href="/cars?make=${encodeURIComponent(m)}">${esc(m)}</a>`).join('');
       const cars = await api.get('/api/cars?featured=true');
@@ -110,6 +114,10 @@
     }
     document.title = `${car.year} ${title(car)} | AutoBazaar`;
     document.getElementById('carTitle').textContent = `${car.year} ${title(car)}`;
+    document.getElementById('crumbName').textContent = title(car);
+    document.getElementById('carHeader').style.backgroundImage = `url('${img(car.image, 1800)}')`;
+    const fin = document.getElementById('financeBtn');
+    fin.setAttribute('href', fin.getAttribute('href') + '?price=' + car.price);
     document.getElementById('carSub').textContent = `${pkr(car.price)} · ${car.city}`;
     const specs = [
       ['Make', car.make], ['Model', car.model], ['Year', car.year], ['Mileage', km(car.mileage)],
@@ -117,13 +125,15 @@
       ['Engine', car.engine || '-'], ['City', car.city], ['Ad ID', car.id], ['Posted', fmtDate(car.createdAt)],
     ];
     info.innerHTML = `
-      <div class="card-media" style="height:260px;font-size:7rem">${car.emoji}</div>
+      <div class="car-hero"><img src="${img(car.image, 1300)}" alt="${esc(car.year + ' ' + title(car))}"></div>
+      <div class="card" style="margin-top:24px">
       ${car.status === 'sold' ? '<span class="badge badge-red">SOLD</span>' : '<span class="badge badge-green">Available</span>'}
       <h2 style="margin-top:10px">${esc(car.year + ' ' + title(car))}</h2>
       <div class="price" style="font-size:1.6rem;margin-bottom:16px">${pkr(car.price)} <span class="muted" style="font-size:.95rem;font-weight:400">(${money(car.price)})</span></div>
       <div class="spec-grid">${specs.map(([k, v]) => `<div><span class="muted">${k}</span><strong>${esc(v)}</strong></div>`).join('')}</div>
       <h3 style="margin-top:24px">Seller's description</h3>
-      <p class="muted">${esc(car.description) || 'No description provided.'}</p>`;
+      <p class="muted" style="margin:0">${esc(car.description) || 'No description provided.'}</p>
+      </div>`;
     document.getElementById('sellerBox').innerHTML = `
       <p style="margin:0"><strong>${esc(car.seller.name)}</strong></p>
       <a class="btn btn-light btn-block" style="margin-top:10px" href="tel:${esc(car.seller.phone.replace(/[^0-9+]/g, ''))}">📞 ${esc(car.seller.phone)}</a>`;
@@ -158,13 +168,14 @@
       if (cars.length !== ids.length) store.set(COMPARE_KEY, cars.map((c) => c.id));
       if (!cars.length) { store.set(COMPARE_KEY, []); return render(); }
       const rows = [
+        ['Photo', (c) => `<img class="cmp-img" src="${img(c.image, 400)}" alt="">`],
         ['Price', (c) => pkr(c.price)], ['Year', (c) => c.year], ['Mileage', (c) => km(c.mileage)],
         ['Fuel', (c) => esc(c.fuel)], ['Transmission', (c) => esc(c.transmission)], ['Engine', (c) => esc(c.engine || '-')],
         ['Colour', (c) => esc(c.color)], ['City', (c) => esc(c.city)], ['Status', (c) => esc(c.status)],
       ];
       const cheapest = Math.min(...cars.map((c) => c.price));
       area.innerHTML = `<div class="table-wrap"><table>
-        <thead><tr><th></th>${cars.map((c) => `<th><div style="font-size:2.5rem">${c.emoji}</div><a href="/car?id=${encodeURIComponent(c.id)}">${esc(c.year + ' ' + title(c))}</a></th>`).join('')}</tr></thead>
+        <thead><tr><th></th>${cars.map((c) => `<th><a href="/car?id=${encodeURIComponent(c.id)}">${esc(c.year + ' ' + title(c))}</a></th>`).join('')}</tr></thead>
         <tbody>
           ${rows.map(([label, fn]) => `<tr><th>${label}</th>${cars.map((c) =>
             `<td>${fn(c)}${label === 'Price' && c.price === cheapest && cars.length > 1 ? ' <span class="badge badge-green">Lowest</span>' : ''}</td>`).join('')}</tr>`).join('')}
@@ -189,6 +200,33 @@
       toast('Your ad is live!');
       setTimeout(() => { location.href = '/car?id=' + encodeURIComponent(car.id); }, 800);
     });
+  }
+
+  function initFinance() {
+    const price = document.getElementById('fPrice');
+    const down = document.getElementById('fDown');
+    const rate = document.getElementById('fRate');
+    const years = document.getElementById('fYears');
+    if (Number(param('price')) > 0) price.value = Math.round(Number(param('price')));
+    const set = (id, v) => { document.getElementById(id).textContent = v; };
+    const calc = () => {
+      const p = Math.max(0, Number(price.value) || 0);
+      const d = Math.round(p * Number(down.value) / 100);
+      const loan = p - d;
+      const n = Number(years.value) * 12;
+      const r = (Number(rate.value) || 0) / 100 / 12;
+      const emi = loan <= 0 ? 0 : (r === 0 ? loan / n : (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+      const totalPaid = emi * n;
+      set('fDownPct', down.value + '%');
+      set('emiValue', money(Math.round(emi)));
+      set('emiDown', money(d));
+      set('emiLoan', money(loan));
+      set('emiInterest', money(Math.round(totalPaid - loan)));
+      set('emiTotal', money(Math.round(totalPaid + d)));
+      document.getElementById('emiBar').style.width = (totalPaid > 0 ? (loan / totalPaid) * 100 : 100) + '%';
+    };
+    [price, down, rate, years].forEach((el) => el.addEventListener('input', calc));
+    calc();
   }
 
   function initAdmin() {
@@ -234,7 +272,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const inits = { index: initHome, cars: initCars, car: initCar, compare: initCompare, sell: initSell, admin: initAdmin };
+    const inits = { index: initHome, cars: initCars, car: initCar, compare: initCompare, sell: initSell, admin: initAdmin, finance: initFinance };
     const fn = inits[document.body.dataset.page];
     if (fn) fn();
   });
